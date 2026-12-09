@@ -6,6 +6,8 @@ def parse(text):
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
+        if line.startswith("export "):
+            line = line[len("export "):]
         key, sep, value = line.partition("=")
         if not sep:
             raise ValueError(f"bad line: {raw!r}")
